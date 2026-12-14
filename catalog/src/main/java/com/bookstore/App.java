@@ -1,5 +1,7 @@
 package com.bookstore;
 
+import static spark.Spark.after;
+import static spark.Spark.before;
 import static spark.Spark.get;
 import static spark.Spark.port;
 import static spark.Spark.put;
@@ -59,6 +61,11 @@ public class App {
         Gson gson = new Gson();// to convert Java objects to JSON
 
         port(8081);// open port 8081 for the catalog service
+
+        // Log every incoming request and the HTTP status of its response
+        before((req, res) -> System.out.println("[Catalog] " + req.requestMethod() + " " + req.uri()
+                + (req.queryString() != null ? "?" + req.queryString() : "")));
+        after((req, res) -> System.out.println("[Catalog]   -> HTTP " + res.status()));
 
         // Define a route to get book information by ID
         // the flow of the request is as follows:

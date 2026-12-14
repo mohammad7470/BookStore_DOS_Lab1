@@ -1,0 +1,52 @@
+﻿Bazar.com - Lab 1 client output
+Run at: 2026-12-14 17:26:19
+Frontend: http://localhost:8080
+
+=== 1. Search by topic ===
+
+>> search('distributed systems')    GET /search/distributed systems
+   [1] How to get a good grade in DOS in 40 minutes a day
+   [2] RPCs for Noobs
+
+>> search('undergraduate school')    GET /search/undergraduate school
+   [3] Xen and the Art of Surviving Undergraduate School
+   [4] Cooking for the Impatient Undergrad
+
+>> search('databases')    GET /search/databases
+   (no books found)
+
+=== 2. Info about a book ===
+
+>> info(1)    GET /info/1
+   Title    : How to get a good grade in DOS in 40 minutes a day
+   Topic    : distributed systems
+   Price    : 100
+   In stock : 7
+
+>> info(99)    GET /info/99
+   ERROR (HTTP 404): {"error":"Book not found"}
+
+=== 3. Purchase ===
+
+Stock before the purchase:
+>> info(2)    GET /info/2
+   Title    : RPCs for Noobs
+   Topic    : distributed systems
+   Price    : 50
+   In stock : 4
+
+>> purchase(2)    POST /purchase/2
+   bought book RPCs for Noobs
+
+Stock after the purchase:
+>> info(2)    GET /info/2
+   Title    : RPCs for Noobs
+   Topic    : distributed systems
+   Price    : 50
+   In stock : 3
+
+Purchase of a book that does not exist:
+>> purchase(99)    POST /purchase/99
+   ERROR (HTTP 404): {"error":"Book not found"}
+
+=== Done ===

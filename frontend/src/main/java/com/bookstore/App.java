@@ -3,6 +3,7 @@ package com.bookstore;
 import java.io.IOException;
 import java.net.http.HttpResponse;
 
+
 import static spark.Spark.*;
 
 public class App {
@@ -10,6 +11,10 @@ public class App {
     public static void main(String[] args) {
 
         port(8080);
+
+        // Log every incoming request and the HTTP status of its response
+        before((req, res) -> System.out.println("[Frontend] " + req.requestMethod() + " " + req.uri()));
+        after((req, res) -> System.out.println("[Frontend]   -> HTTP " + res.status()));
 
         CatalogClient catalog = new CatalogClient();
         OrderClient order = new OrderClient();
@@ -91,6 +96,7 @@ public class App {
 
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
+                
                 res.status(503);
                 return "{\"error\":\"Request interrupted\"}";
             }

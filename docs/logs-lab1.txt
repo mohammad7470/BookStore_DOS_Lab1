@@ -1,0 +1,47 @@
+﻿catalog-1   | [Catalog] GET /info/1
+catalog-1   | [Catalog]   -> HTTP 200
+catalog-1   | [Catalog] GET /search/distributed%20systems
+catalog-1   | [Catalog]   -> HTTP 200
+catalog-1   | [Catalog] GET /search/undergraduate%20school
+frontend-1  | [Frontend] GET /info/1
+order-1     | [Order] POST /purchase/2
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog]   -> HTTP 200
+order-1     | bought book RPCs for Noobs
+order-1     | [Order]   -> HTTP 200
+catalog-1   | [Catalog] GET /search/databases
+order-1     | [Order] POST /purchase/99
+catalog-1   | [Catalog]   -> HTTP 200
+order-1     | [Order]   -> HTTP 404
+frontend-1  | [Frontend] GET /search/distributed%20systems
+catalog-1   | [Catalog] GET /info/1
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/undergraduate%20school
+catalog-1   | [Catalog] GET /info/99
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog]   -> HTTP 404
+frontend-1  | [Frontend] GET /search/databases
+catalog-1   | [Catalog] GET /info/2
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/1
+catalog-1   | [Catalog] GET /info/2
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/99
+frontend-1  | [Frontend]   -> HTTP 404
+frontend-1  | [Frontend] GET /info/2
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] POST /purchase/2
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/2
+catalog-1   | [Catalog]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] POST /purchase/99
+catalog-1   | [Catalog] PUT /update/stock/2?change=-1
+catalog-1   | [Catalog]   -> HTTP 200
+catalog-1   | [Catalog] GET /info/2
+frontend-1  | [Frontend]   -> HTTP 404
+catalog-1   | [Catalog]   -> HTTP 200
+catalog-1   | [Catalog] GET /info/99
+catalog-1   | [Catalog]   -> HTTP 404

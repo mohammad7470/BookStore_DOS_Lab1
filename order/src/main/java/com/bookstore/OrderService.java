@@ -66,6 +66,9 @@ public class OrderService {
 
                 orderRepository.saveOrder(id, title, price);
 
+                // Required by the lab: print a message when a book is bought
+                System.out.println("bought book " + title);
+
                 return "bought book " + title;
 
             } catch (SQLException e) {
