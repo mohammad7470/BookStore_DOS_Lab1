@@ -1,5 +1,7 @@
 package com.bookstore;
 
+import static spark.Spark.after;
+import static spark.Spark.before;
 import static spark.Spark.port;
 import static spark.Spark.post;
 
@@ -67,6 +69,10 @@ public class App {
 
         // Order Service port
         port(8082);
+
+        // Log every incoming request and the HTTP status of its response
+        before((req, res) -> System.out.println("[Order] " + req.requestMethod() + " " + req.uri()));
+        after((req, res) -> System.out.println("[Order]   -> HTTP " + res.status()));
 
         // Purchase endpoint
         post("/purchase/:id", (req, res) -> {

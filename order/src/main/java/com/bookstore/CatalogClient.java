@@ -5,10 +5,17 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.io.IOException;
+import java.time.Duration;
 
 public class CatalogClient {
 
-        private final HttpClient client = HttpClient.newHttpClient();
+        // Timeouts so that a hung Catalog cannot block the Order service forever
+        private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(2);
+        private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(5);
+
+        private final HttpClient client = HttpClient.newBuilder()
+                        .connectTimeout(CONNECT_TIMEOUT)
+                        .build();
 
         private static final String CATALOG_URL = System.getenv().getOrDefault(
                         "CATALOG_URL",
@@ -21,6 +28,7 @@ public class CatalogClient {
 
                 HttpRequest request = HttpRequest.newBuilder()
                                 .uri(URI.create(url))
+                                .timeout(REQUEST_TIMEOUT)
                                 .GET()
                                 .build();
 
@@ -36,6 +44,7 @@ public class CatalogClient {
 
                 HttpRequest request = HttpRequest.newBuilder()
                                 .uri(URI.create(url))
+                                .timeout(REQUEST_TIMEOUT)
                                 .PUT(HttpRequest.BodyPublishers.noBody())
                                 .build();
 
@@ -52,6 +61,7 @@ public class CatalogClient {
 
                 HttpRequest request = HttpRequest.newBuilder()
                                 .uri(URI.create(url))
+                                .timeout(REQUEST_TIMEOUT)
                                 .PUT(HttpRequest.BodyPublishers.noBody())
                                 .build();
 

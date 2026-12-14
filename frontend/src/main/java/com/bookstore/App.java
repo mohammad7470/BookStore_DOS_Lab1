@@ -12,6 +12,10 @@ public class App {
 
         port(8080);
 
+        // Log every incoming request and the HTTP status of its response
+        before((req, res) -> System.out.println("[Frontend] " + req.requestMethod() + " " + req.uri()));
+        after((req, res) -> System.out.println("[Frontend]   -> HTTP " + res.status()));
+
         CatalogClient catalog = new CatalogClient();
         OrderClient order = new OrderClient();
 
