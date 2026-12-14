@@ -182,6 +182,41 @@ public class App {
             return "{\"message\":\"Stock updated successfully\"}";
         });
 
+        // Internal replication endpoint (used between the catalog replicas, not by
+        // clients). The primary replica decides the result of a write and sends the
+        // final state of the book; the backup replica just stores it.
+        put("/internal/replicate/:id", (req, res) -> {
+
+            res.type("application/json");
+
+            int id;
+            int quantity;
+            int price;
+
+            try {
+                id = Integer.parseInt(req.params(":id"));
+                quantity = Integer.parseInt(req.queryParams("quantity"));
+                price = Integer.parseInt(req.queryParams("price"));
+            } catch (NumberFormatException e) {
+                res.status(400);
+                return "{\"error\":\"Invalid ID, quantity or price\"}";
+            }
+
+            if (quantity < 0 || price < 0) {
+                res.status(400);
+                return "{\"error\":\"Quantity and price cannot be negative\"}";
+            }
+
+            boolean updated = catalog.setBookState(id, quantity, price);
+
+            if (!updated) {
+                res.status(404);
+                return "{\"error\":\"Book not found\"}";
+            }
+
+            return "{\"message\":\"Replicated successfully\"}";
+        });
+
         System.out.println(tag + " Catalog Service started on port 8081");
     }
 }
