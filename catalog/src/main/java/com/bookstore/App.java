@@ -62,10 +62,15 @@ public class App {
 
         port(8081);// open port 8081 for the catalog service
 
+        // Replica identity: lets us tell the replicas apart in the logs
+        // (set REPLICA_ID for each container; the default is 1)
+        String replicaId = System.getenv().getOrDefault("REPLICA_ID", "1");
+        String tag = "[Catalog-" + replicaId + "]";
+
         // Log every incoming request and the HTTP status of its response
-        before((req, res) -> System.out.println("[Catalog] " + req.requestMethod() + " " + req.uri()
+        before((req, res) -> System.out.println(tag + " " + req.requestMethod() + " " + req.uri()
                 + (req.queryString() != null ? "?" + req.queryString() : "")));
-        after((req, res) -> System.out.println("[Catalog]   -> HTTP " + res.status()));
+        after((req, res) -> System.out.println(tag + "   -> HTTP " + res.status()));
 
         // Define a route to get book information by ID
         // the flow of the request is as follows:
@@ -177,6 +182,6 @@ public class App {
             return "{\"message\":\"Stock updated successfully\"}";
         });
 
-        System.out.println("Catalog Service started on port 8081");
+        System.out.println(tag + " Catalog Service started on port 8081");
     }
 }

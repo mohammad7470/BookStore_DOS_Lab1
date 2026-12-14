@@ -70,9 +70,14 @@ public class App {
         // Order Service port
         port(8082);
 
+        // Replica identity: lets us tell the replicas apart in the logs
+        // (set REPLICA_ID for each container; the default is 1)
+        String replicaId = System.getenv().getOrDefault("REPLICA_ID", "1");
+        String tag = "[Order-" + replicaId + "]";
+
         // Log every incoming request and the HTTP status of its response
-        before((req, res) -> System.out.println("[Order] " + req.requestMethod() + " " + req.uri()));
-        after((req, res) -> System.out.println("[Order]   -> HTTP " + res.status()));
+        before((req, res) -> System.out.println(tag + " " + req.requestMethod() + " " + req.uri()));
+        after((req, res) -> System.out.println(tag + "   -> HTTP " + res.status()));
 
         // Purchase endpoint
         post("/purchase/:id", (req, res) -> {
@@ -128,6 +133,6 @@ public class App {
             }
         });
 
-        System.out.println("Order Service started on port 8082");
+        System.out.println(tag + " Order Service started on port 8082");
     }
 }
