@@ -124,7 +124,9 @@ also returns the header `X-Cache: HIT` or `X-Cache: MISS`.
 - `catalog/.../Replicator.java`, `catalog/.../CacheInvalidator.java`: catalog replication and invalidation.
 - `order/.../Replicator.java`: order replication.
 - `tests/demo-lab2.ps1`, `tests/measure-lab2.ps1`: demo client and measurements.
-- `docs/output-lab2.txt`, `docs/logs-lab2.txt`, `docs/measurements-lab2.csv`: results.
+- `docs/design-lab2.md`: design document of Lab 2 (design, trade-offs, improvements, how to run).
+- `docs/performance-lab2.md`: measurement results with table, graphs and explanation.
+- `docs/output-lab2.txt`, `docs/logs-lab2.txt`, `docs/measurements-lab2.csv`: outputs and raw results.
 
 ---
 
