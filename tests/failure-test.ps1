@@ -53,7 +53,10 @@ try {
 
     Write-Host "Purchase HTTP status: $purchaseStatus"
 
-    Write-Host "`nExpected: 502 for both requests."
+    Write-Host "`nExpected in Lab 1 (one catalog): 502 for both requests."
+    Write-Host "Expected in Lab 2 (replicas + cache): info answers 200, because book $bookId"
+    Write-Host "was read in step 1 and is in the frontend cache; the purchase fails,"
+    Write-Host "because writes need the catalog primary."
 
 }
 finally {

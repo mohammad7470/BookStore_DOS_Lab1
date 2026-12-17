@@ -707,6 +707,8 @@ Run the script:
 
 The expected behavior is that dependent requests fail while Catalog is unavailable, and normal operation resumes after the service is restored.
 
+**Lab 2 note:** with the replicas and the cache, `docker compose stop catalog` stops only the catalog primary. The info request in the script still succeeds, because the book was read in step 1 and is in the frontend cache (a read that misses the cache succeeds when round-robin picks `catalog2` and fails when it picks the stopped primary, since there is no failover). Purchases fail because every write needs the catalog primary.
+
 ### Step 11 — Compensation Testing
 
 The Order Service includes an optional environment variable:
