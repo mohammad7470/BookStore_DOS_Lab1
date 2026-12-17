@@ -10,11 +10,17 @@ import java.sql.SQLException;
 
 public class OrderService {
 
+    // Returned when the backup order replica does not confirm (HTTP 503)
+    public static final String BACKUP_FAILED =
+            "Purchase cancelled: backup order replica did not confirm";
+
     private final CatalogClient catalogClient;
+    private final Replicator replicator;
     private final OrderRepository orderRepository = new OrderRepository();
 
-    public OrderService(CatalogClient catalogClient) {
+    public OrderService(CatalogClient catalogClient, Replicator replicator) {
         this.catalogClient = catalogClient;
+        this.replicator = replicator;
     }
 
     public String purchaseBook(int id)
@@ -64,7 +70,29 @@ public class OrderService {
                     throw new SQLException("Simulated order database failure");
                 }
 
-                orderRepository.saveOrder(id, title, price);
+                // Save the order and send the saved row to the backup, one
+                // purchase at a time so the backup receives them in order
+                replicator.lockWrites();
+                try {
+                    Order saved = orderRepository.saveOrder(id, title, price);
+
+                    if (!replicator.sendToBackup(saved)) {
+
+                        // Failure policy A: undo the order and give the stock
+                        // back to the catalog (compensation, like Lab 1)
+                        orderRepository.deleteOrder(saved.getId());
+
+                        System.out.println(replicator.getTag()
+                                + " backup did not confirm -> UNDO order " + saved.getId()
+                                + " (book " + id + ")");
+
+                        restoreStockAfterUndo(id);
+
+                        return BACKUP_FAILED;
+                    }
+                } finally {
+                    replicator.unlockWrites();
+                }
 
                 // Required by the lab: print a message when a book is bought
                 System.out.println("bought book " + title);
@@ -107,5 +135,26 @@ public class OrderService {
         }
 
         return "Purchase failed: stock update was unsuccessful";
+    }
+
+    // Gives the deducted copy back to the catalog after an undone order
+    private void restoreStockAfterUndo(int id) {
+
+        try {
+            HttpResponse<String> restoreResponse = catalogClient.increaseStock(id);
+
+            System.out.println(replicator.getTag()
+                    + " -> catalog: restore stock of book " + id
+                    + " => HTTP " + restoreResponse.statusCode());
+
+        } catch (IOException e) {
+            System.err.println(replicator.getTag()
+                    + " CRITICAL: Could not restore stock for book " + id);
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println(replicator.getTag()
+                    + " CRITICAL: Could not restore stock for book " + id);
+        }
     }
 }

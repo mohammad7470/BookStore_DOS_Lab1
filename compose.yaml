@@ -6,6 +6,8 @@ services:
     environment:
       REPLICA_ID: "1"
       CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
+      # Primary replica: sends every write to the backup and waits for it
+      BACKUP_URL: http://catalog2:8081
     volumes:
       - ./data/catalog:/data
 
@@ -17,6 +19,8 @@ services:
     environment:
       REPLICA_ID: "2"
       CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
+      # Backup replica: forwards client writes to the primary
+      PRIMARY_URL: http://catalog:8081
     volumes:
       - ./data/catalog2:/data
 
@@ -25,12 +29,32 @@ services:
     ports:
       - "8082:8082"
     environment:
+      REPLICA_ID: "1"
       CATALOG_URL: http://catalog:8081
       ORDER_DB_URL: jdbc:sqlite:/data/orders.db
+      # Primary replica: sends every saved order to the backup and waits for it
+      BACKUP_URL: http://order2:8082
       # Simulate order database failure
       SIMULATE_ORDER_DB_FAILURE: "false"
     volumes:
       - ./data/order:/data
+    depends_on:
+      - catalog
+
+  # Second replica of the order service: same code, its own database file
+  order2:
+    build: ./order
+    ports:
+      - "8084:8082"
+    environment:
+      REPLICA_ID: "2"
+      CATALOG_URL: http://catalog:8081
+      ORDER_DB_URL: jdbc:sqlite:/data/orders.db
+      # Backup replica: forwards purchases to the primary
+      PRIMARY_URL: http://order:8082
+      SIMULATE_ORDER_DB_FAILURE: "false"
+    volumes:
+      - ./data/order2:/data
     depends_on:
       - catalog
 
@@ -39,8 +63,11 @@ services:
     ports:
       - "8080:8080"
     environment:
-      CATALOG_URL: http://catalog:8081
-      ORDER_URL: http://order:8082
+      # Round-robin load balancing over all replicas (comma-separated)
+      CATALOG_URLS: http://catalog:8081,http://catalog2:8081
+      ORDER_URLS: http://order:8082,http://order2:8082
     depends_on:
       - catalog
+      - catalog2
       - order
+      - order2

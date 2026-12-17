@@ -19,14 +19,21 @@ public class OrderClient {
                         .build();
 
         // private static final String ORDER_URL = "http://localhost:8082";
-        private static final String ORDER_URL = System.getenv().getOrDefault(
+        // Order replicas for round-robin load balancing (ORDER_URLS is a
+        // comma-separated list; ORDER_URL from Lab 1 still works)
+        private final RoundRobin orderReplicas = new RoundRobin(
+                        "ORDER_URLS",
                         "ORDER_URL",
                         "http://localhost:8082");
+
+        public OrderClient() {
+                System.out.println("[Frontend] order replicas: " + orderReplicas.getUrls());
+        }
 
         public HttpResponse<String> purchaseBook(int id)
                         throws IOException, InterruptedException {
 
-                String url = ORDER_URL + "/purchase/" + id;
+                String url = orderReplicas.nextUrl() + "/purchase/" + id;
 
                 HttpRequest request = HttpRequest.newBuilder()
                                 .uri(URI.create(url))
@@ -34,8 +41,20 @@ public class OrderClient {
                                 .POST(HttpRequest.BodyPublishers.noBody())
                                 .build();
 
-                return client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+                try {
+                        HttpResponse<String> response = client.send(
+                                        request,
+                                        HttpResponse.BodyHandlers.ofString());
+
+                        System.out.println("[Frontend] -> order: POST " + url
+                                        + " => HTTP " + response.statusCode());
+
+                        return response;
+
+                } catch (IOException e) {
+                        System.out.println("[Frontend] -> order: POST " + url
+                                        + " => FAILED (replica unreachable)");
+                        throw e;
+                }
         }
 }
