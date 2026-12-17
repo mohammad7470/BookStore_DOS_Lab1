@@ -80,6 +80,10 @@ public class App {
         // Primary-backup replication (role comes from PRIMARY_URL / BACKUP_URL)
         Replicator replicator = new Replicator(tag);
 
+        // Cache consistency: the primary tells the Frontend to drop a book from
+        // its cache before writing it (server push)
+        CacheInvalidator invalidator = new CacheInvalidator(tag);
+
         // Define a route to get book information by ID
         // the flow of the request is as follows:
         // 1. The client sends a GET request to the endpoint /info/:id,
@@ -163,6 +167,9 @@ public class App {
             // Primary: one write at a time, so the backup gets them in order
             replicator.lockWrites();
             try {
+                // Remove the book from the Frontend cache BEFORE the write
+                invalidator.invalidate(id, "before write");
+
                 Book before = catalog.findBookById(id);
 
                 boolean updated = catalog.updatePrice(id, newPrice);
@@ -177,6 +184,9 @@ public class App {
                     return "{\"error\":\"Backup replica did not confirm; write cancelled\"}";
                 }
             } finally {
+                // And once more after both replicas are written: a read that
+                // reached a replica during the write may have cached the old value
+                invalidator.invalidate(id, "after write");
                 replicator.unlockWrites();
             }
 
@@ -206,6 +216,9 @@ public class App {
             // Primary: one write at a time, so the backup gets them in order
             replicator.lockWrites();
             try {
+                // Remove the book from the Frontend cache BEFORE the write
+                invalidator.invalidate(id, "before write");
+
                 Book before = catalog.findBookById(id);
 
                 boolean updated = catalog.updateStock(id, change);
@@ -220,6 +233,9 @@ public class App {
                     return "{\"error\":\"Backup replica did not confirm; write cancelled\"}";
                 }
             } finally {
+                // And once more after both replicas are written: a read that
+                // reached a replica during the write may have cached the old value
+                invalidator.invalidate(id, "after write");
                 replicator.unlockWrites();
             }
 
@@ -263,6 +279,9 @@ public class App {
 
         System.out.println(tag + " Catalog Service started on port 8081");
         System.out.println(tag + " Replication role: " + replicator.describeRole());
+        if (!replicator.isBackup()) {
+            System.out.println(tag + " Cache invalidation: " + invalidator.describe());
+        }
     }
 
     // Primary only, called while holding the write lock, after a successful

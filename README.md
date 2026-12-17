@@ -1,6 +1,136 @@
 # Bazar.com — Distributed Bookstore
 
-**Distributed and Operating Systems — Lab 1**
+**Distributed and Operating Systems — Lab 1 and Lab 2**
+
+> **Lab 2 (Replication, Caching and Consistency)** is described in the section
+> [Lab 2](#lab-2--replication-caching-and-consistency) right below. The Lab 1
+> documentation follows it and still applies: Lab 2 extends the same code.
+
+## Lab 2 — Replication, Caching and Consistency
+
+### What is new in Lab 2
+
+- **Three new books** (ids 5, 6, 7): *How to finish Project 3 on time*, *Why theory classes are so hard.*, *Spring in the Pioneer Valley*.
+- **Replication:** two replicas of the Catalog and two replicas of the Order service, each with its own SQLite database, kept in sync with a **primary-backup (remote-write)** protocol.
+- **Load balancing:** the Frontend sends each request to the next replica (**round-robin**).
+- **In-memory cache** inside the Frontend for book lookups (`GET /info/:id`).
+- **Cache consistency:** the primary Catalog sends an **invalidate request** to the Frontend **before** every write (server push).
+
+All components still talk to each other with REST over HTTP and run in Docker containers.
+
+### Architecture
+
+```text
+                          Client
+                            |
+                            v
+               Frontend (port 8080): cache + round-robin
+                 |                               |
+        +--------+--------+             +--------+--------+
+        v                 v             v                 v
+   Catalog 1  <---->  Catalog 2     Order 1  <---->   Order 2
+   primary 8081      backup 8083    primary 8082     backup 8084
+        |                 |             |                 |
+   data/catalog     data/catalog2   data/order       data/order2
+
+   Catalog 1 --(DELETE /internal/cache/:id)--> Frontend   (invalidate)
+   Order 1 / Order 2 --> Catalog 1                         (stock updates)
+```
+
+### How to run
+
+```powershell
+# 1. Folders for the four databases (once)
+New-Item -ItemType Directory -Force data\catalog, data\catalog2, data\order, data\order2
+
+# 2. Build and start the 5 containers
+docker compose up --build -d
+docker compose ps
+
+# 3. Demo client (writes docs\output-lab2.txt and docs\logs-lab2.txt)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\demo-lab2.ps1
+
+# 4. Measurements (writes docs\measurements-lab2.csv and .txt)
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\measure-lab2.ps1
+
+# 5. Stop
+docker compose down
+```
+
+Note: a new replica starts from the seed data only. If the other replica of the
+same service already has changes, copy its database file before the first start
+(for example `Copy-Item data\catalog\catalog.db data\catalog2\catalog.db` while
+the containers are stopped).
+
+### Services and ports
+
+| Service   | Host port | Role                        | Database folder |
+| --------- | --------- | --------------------------- | --------------- |
+| frontend  | 8080      | cache + load balancer       | (none)          |
+| catalog   | 8081      | catalog primary             | data/catalog    |
+| catalog2  | 8083      | catalog backup              | data/catalog2   |
+| order     | 8082      | order primary               | data/order      |
+| order2    | 8084      | order backup                | data/order2     |
+
+### Environment variables (compose.yaml)
+
+| Variable | Set on | Meaning |
+| --- | --- | --- |
+| `REPLICA_ID` | catalog and order replicas | Replica number in the log tag, e.g. `[Catalog-2]` |
+| `BACKUP_URL` | catalog, order (primaries) | Where the primary sends every write and waits for confirmation |
+| `PRIMARY_URL` | catalog2, order2 (backups) | Where the backup forwards client writes |
+| `CATALOG_URL` | order, order2 | Address of the primary catalog |
+| `CATALOG_URLS`, `ORDER_URLS` | frontend | Comma-separated replica lists for round-robin |
+| `CACHE_ENABLED` | frontend | `true` (default) / `false`: turns the cache on or off |
+| `FRONTEND_URL` | catalog (primary) | Where invalidate requests are sent |
+| `INVALIDATE_ENABLED` | catalog (primary) | `true` (default); `false` only to measure the cost of invalidation |
+
+`CACHE_ENABLED` and `INVALIDATE_ENABLED` can be changed from the shell, e.g.
+`$env:CACHE_ENABLED="false"; docker compose up -d frontend`. The measurement
+script does this by itself.
+
+### New REST endpoints (internal, between components)
+
+| Service | Method | Endpoint | Purpose |
+| --- | --- | --- | --- |
+| Catalog | PUT | `/internal/replicate/:id?quantity=&price=` | Primary sends the final state of a book to the backup |
+| Order | PUT | `/internal/replicate/:orderId` (JSON body) | Primary sends a saved order to the backup |
+| Frontend | DELETE | `/internal/cache/:id` | Primary catalog removes a book from the cache |
+
+The client endpoints are the same as in Lab 1. `GET /info/:id` on the Frontend
+also returns the header `X-Cache: HIT` or `X-Cache: MISS`.
+
+### Design summary and trade-offs
+
+- **Primary-backup replication.** Reads are served locally by any replica. Writes go to the primary (a backup forwards them), which writes locally, sends the final state to the backup and waits for its confirmation. Writes on the primary run one at a time (a lock), so both replicas apply them in the same order. *Gain:* both databases always hold the same data. *Cost:* every write waits for a second replica.
+- **Failure policy.** If the backup does not confirm, the primary undoes its write and answers `503`. If the primary is down, writes answer `503` but reads still work. *Gain:* strong consistency. *Cost:* writes are not available while a replica is down.
+- **Round-robin load balancing** in the Frontend. *Gain:* simple, equal load. *Cost:* no failover; a request sent to a replica that is down fails.
+- **Cache inside the Frontend process** (function calls, no extra service). Only book lookups are cached; purchases and updates always go to the backend.
+- **Server-push invalidation.** The primary catalog calls `DELETE /internal/cache/:id` on the Frontend **before** writing a book, and once more **after** both replicas are written. Each cache entry has a version number that grows on every invalidation; a read that missed the cache stores its answer only if no invalidation happened while it was waiting for the catalog. Together this prevents an old value from being put back into the cache during a write. *Cost:* two extra REST calls per write.
+
+### Known limitations
+
+- No leader election: if a primary fails, writes stop until it is restarted.
+- No failover in the load balancer.
+- A lost confirmation from the backup (the backup wrote, but the reply was lost) can leave the two replicas different (the same lost-reply problem as in Lab 1).
+- If the Frontend cannot be reached, the catalog writes anyway (a Frontend that is down has no cache); a short network problem could therefore leave a stale entry.
+- The cache has no size limit and no replacement policy (optional in the lab).
+- A new or empty replica does not copy the data of the other replica by itself.
+- All containers run on one machine.
+
+### Lab 2 files
+
+- `frontend/.../BookCache.java`, `frontend/.../RoundRobin.java`: cache and load balancing.
+- `catalog/.../Replicator.java`, `catalog/.../CacheInvalidator.java`: catalog replication and invalidation.
+- `order/.../Replicator.java`: order replication.
+- `tests/demo-lab2.ps1`, `tests/measure-lab2.ps1`: demo client and measurements.
+- `docs/design-lab2.md`: design document of Lab 2 (design, trade-offs, improvements, how to run).
+- `docs/performance-lab2.md`: measurement results with table, graphs and explanation.
+- `docs/output-lab2.txt`, `docs/logs-lab2.txt`, `docs/measurements-lab2.csv`: outputs and raw results.
+
+---
+
+# Lab 1 documentation
 
 ## 1. Project Overview
 

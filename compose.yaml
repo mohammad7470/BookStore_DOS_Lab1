@@ -8,6 +8,10 @@ services:
       CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
       # Primary replica: sends every write to the backup and waits for it
       BACKUP_URL: http://catalog2:8081
+      # Cache consistency: the primary sends invalidate requests to the frontend
+      FRONTEND_URL: http://frontend:8080
+      # Set to "false" only to measure the cost of invalidation
+      INVALIDATE_ENABLED: ${INVALIDATE_ENABLED:-true}
     volumes:
       - ./data/catalog:/data
 
@@ -66,6 +70,8 @@ services:
       # Round-robin load balancing over all replicas (comma-separated)
       CATALOG_URLS: http://catalog:8081,http://catalog2:8081
       ORDER_URLS: http://order:8082,http://order2:8082
+      # In-memory cache of book lookups; "false" turns it off (measurements)
+      CACHE_ENABLED: ${CACHE_ENABLED:-true}
     depends_on:
       - catalog
       - catalog2

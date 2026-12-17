@@ -1,0 +1,1905 @@
+﻿catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+order2-1    | [Order-2] PUT /internal/replicate/107
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+order-1     | [Order-1] POST /purchase/3
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+order-1     | [Order-1] -> backup: PUT /internal/replicate/107 {"id":107,"bookId":3,"title":"Xen and the Art of Surviving Undergraduate School","price":75,"orderedAt":"2026-12-17 21:54:13"} => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+order-1     | bought book Xen and the Art of Surviving Undergraduate School
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+order-1     | [Order-1]   -> HTTP 200
+order2-1    | [Order-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] GET /info/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] GET /info/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] GET /info/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+catalog2-1  | [Catalog-2] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/5?quantity=20&price=40
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /search/distributed%20systems
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2] GET /info/6
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/3?quantity=15&price=75
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/3
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /internal/replicate/3?quantity=14&price=75
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/3
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog2-1  | [Catalog-2] PUT /update/price/3?price=80
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/3?quantity=14&price=80
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] -> primary: PUT /update/price/3?price=80 => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog2-1  | [Catalog-2] GET /info/3
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog2-1  | [Catalog-2] GET /info/3
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog2-1  | [Catalog-2] PUT /internal/replicate/3?quantity=14&price=75
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog2-1  | [Catalog-2] GET /search/distributed%20systems
+catalog-1   | [Catalog-1] GET /info/5
+catalog2-1  | [Catalog-2]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog2-1  | [Catalog-2] GET /search/distributed%20systems
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog2-1  | [Catalog-2]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/5?price=40
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (before write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/5?quantity=20&price=40 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> frontend: invalidate book 5 (after write) => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/1
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] GET /search/undergraduate%20school
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/7
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] PUT /update/stock/3?change=0
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/3?quantity=15&price=75 => HTTP 200
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] GET /info/3
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] PUT /update/stock/3?change=-1
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (before write) => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/3?quantity=14&price=75 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (after write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] GET /info/3
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] GET /info/3
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] PUT /update/price/3?price=80
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (before write) => HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/3?quantity=14&price=80 => HTTP 200
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (after write) => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] GET /info/3
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache HIT  book 5
+catalog-1   | [Catalog-1] PUT /update/price/3?price=75
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (before write) => HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+catalog-1   | [Catalog-1] -> backup: PUT /internal/replicate/3?quantity=14&price=75 => HTTP 200
+catalog-1   | [Catalog-1] -> frontend: invalidate book 3 (after write) => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+catalog-1   | [Catalog-1] GET /search/distributed%20systems
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+catalog-1   | [Catalog-1] GET /search/distributed%20systems
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+catalog-1   | [Catalog-1]   -> HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/5
+frontend-1  | [Frontend] invalidate book 5 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/5 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 5 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/1
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/1 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 1 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/distributed%20systems
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/search/distributed%20systems => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/undergraduate%20school
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/search/undergraduate%20school => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/5
+frontend-1  | [Frontend] cache HIT  book 5
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/6
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/6 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 6 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/7
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/7 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 7 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/3 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 3 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] cache HIT  book 3
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] cache HIT  book 3
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] cache HIT  book 3
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] POST /purchase/3
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] -> order: POST http://order:8082/purchase/3 => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/info/3 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 3 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] cache HIT  book 3
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /info/3
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/info/3 => HTTP 200
+frontend-1  | [Frontend] cache MISS book 3 -> stored
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (removed from cache)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] DELETE /internal/cache/3
+frontend-1  | [Frontend] invalidate book 3 (was not cached)
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/distributed%20systems
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/search/distributed%20systems => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/distributed%20systems
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/search/distributed%20systems => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/distributed%20systems
+frontend-1  | [Frontend] -> catalog: GET http://catalog:8081/search/distributed%20systems => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200
+frontend-1  | [Frontend] GET /search/distributed%20systems
+frontend-1  | [Frontend] -> catalog: GET http://catalog2:8081/search/distributed%20systems => HTTP 200
+frontend-1  | [Frontend]   -> HTTP 200

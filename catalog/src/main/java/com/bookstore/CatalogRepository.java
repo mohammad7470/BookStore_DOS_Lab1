@@ -36,7 +36,18 @@ public class CatalogRepository {
                         "undergraduate school", 15, 75),
 
                 new Book(4, "Cooking for the Impatient Undergrad",
-                        "undergraduate school", 20, 60)
+                        "undergraduate school", 20, 60),
+
+                // New books added in Lab 2 (spring break sale). Inserted only if
+                // missing, so existing databases of both replicas get them too
+                new Book(5, "How to finish Project 3 on time",
+                        "distributed systems", 10, 40),
+
+                new Book(6, "Why theory classes are so hard.",
+                        "undergraduate school", 10, 35),
+
+                new Book(7, "Spring in the Pioneer Valley",
+                        "undergraduate school", 10, 30)
         };
 
         for (Book book : books) {
@@ -174,4 +185,4 @@ public class CatalogRepository {
         }
     }
 
-}
+}
