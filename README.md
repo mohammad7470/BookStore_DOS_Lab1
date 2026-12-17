@@ -124,8 +124,8 @@ also returns the header `X-Cache: HIT` or `X-Cache: MISS`.
 - `catalog/.../Replicator.java`, `catalog/.../CacheInvalidator.java`: catalog replication and invalidation.
 - `order/.../Replicator.java`: order replication.
 - `tests/demo-lab2.ps1`, `tests/measure-lab2.ps1`: demo client and measurements.
-- `docs/design-lab2.md`: design document of Lab 2 (design, trade-offs, improvements, how to run).
-- `docs/performance-lab2.md`: measurement results with table, graphs and explanation.
+- [`docs/design-lab2.md`](docs/design-lab2.md): design document of Lab 2 (design, trade-offs, improvements, how to run).
+- [`docs/performance-lab2.md`](docs/performance-lab2.md): measurement results with table, graphs and explanation.
 - `docs/output-lab2.txt`, `docs/logs-lab2.txt`, `docs/measurements-lab2.csv`: outputs and raw results.
 
 ---
@@ -343,34 +343,43 @@ HTTP status codes indicate successful operations, invalid requests, unavailable 
 
 ```text
 BookStore_DOS_Lab1/
-├── catalog/
+├── catalog/                      Catalog service (2 replicas: catalog, catalog2)
 │   ├── Dockerfile
 │   ├── pom.xml
-│   └── src/
+│   └── src/                      App, CatalogRepository, Replicator, CacheInvalidator, ...
 │
-├── order/
+├── order/                        Order service (2 replicas: order, order2)
 │   ├── Dockerfile
 │   ├── pom.xml
-│   └── src/
+│   └── src/                      App, OrderService, Replicator, ...
 │
-├── frontend/
+├── frontend/                     Frontend (cache + round-robin)
 │   ├── Dockerfile
 │   ├── pom.xml
-│   └── src/
+│   └── src/                      App, BookCache, RoundRobin, CatalogClient, OrderClient
 │
-├── data/
-│   ├── catalog/
-│   │   └── catalog.db
-│   └── order/
-│       └── orders.db
+├── data/                         SQLite files (not in Git)
+│   ├── catalog/   catalog2/
+│   └── order/     order2/
 │
 ├── tests/
 │   ├── concurrency-test.ps1
-│   └── failure-test.ps1
+│   ├── failure-test.ps1
+│   ├── demo-lab1.ps1
+│   ├── demo-lab2.ps1
+│   └── measure-lab2.ps1
 │
 ├── docs/
-│   └── design.md
+│   ├── design.md                 design document (Lab 1)
+│   ├── design-lab2.md            design document (Lab 2)
+│   ├── performance-lab2.md       measurement results, table and graphs
+│   ├── img/                      graphs
+│   ├── output-lab1.txt, logs-lab1.txt
+│   ├── output-lab2.txt, logs-lab2.txt
+│   └── measurements-lab2.csv, measurements-lab2.txt
 │
+├── DOS_Project_P1_Project.pdf    report, part 1
+├── DOS_Project_P2_Project.pdf    report, part 2
 ├── compose.yaml
 ├── .gitignore
 └── README.md
@@ -825,4 +834,6 @@ Do not run the local Maven services and Docker containers on the same published 
 
 See [System Design Document](docs/design.md) for detailed information about the architecture, service responsibilities, REST APIs, database design, Docker deployment, concurrency control, compensation mechanism, test scenarios, and known limitations.
 
-The `tests/` directory contains reusable PowerShell scripts for concurrency and service failure testing.
+For Lab 2, see the [Lab 2 Design Document](docs/design-lab2.md) and the [Lab 2 Performance Results](docs/performance-lab2.md).
+
+The `tests/` directory contains reusable PowerShell scripts for concurrency and service failure testing, the demo clients of both labs, and the Lab 2 measurement script.
