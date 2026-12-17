@@ -29,12 +29,32 @@ services:
     ports:
       - "8082:8082"
     environment:
+      REPLICA_ID: "1"
       CATALOG_URL: http://catalog:8081
       ORDER_DB_URL: jdbc:sqlite:/data/orders.db
+      # Primary replica: sends every saved order to the backup and waits for it
+      BACKUP_URL: http://order2:8082
       # Simulate order database failure
       SIMULATE_ORDER_DB_FAILURE: "false"
     volumes:
       - ./data/order:/data
+    depends_on:
+      - catalog
+
+  # Second replica of the order service: same code, its own database file
+  order2:
+    build: ./order
+    ports:
+      - "8084:8082"
+    environment:
+      REPLICA_ID: "2"
+      CATALOG_URL: http://catalog:8081
+      ORDER_DB_URL: jdbc:sqlite:/data/orders.db
+      # Backup replica: forwards purchases to the primary
+      PRIMARY_URL: http://order:8082
+      SIMULATE_ORDER_DB_FAILURE: "false"
+    volumes:
+      - ./data/order2:/data
     depends_on:
       - catalog
 
