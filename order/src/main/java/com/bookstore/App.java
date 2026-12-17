@@ -4,6 +4,7 @@ import static spark.Spark.after;
 import static spark.Spark.before;
 import static spark.Spark.port;
 import static spark.Spark.post;
+import static spark.Spark.put;
 
 import java.io.IOException;
 import java.net.http.HttpResponse;
@@ -12,6 +13,7 @@ import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 
 public class App {
@@ -61,9 +63,18 @@ public class App {
         // Initialize Order database
         Database.createOrdersTable();
 
+        // Replica identity: lets us tell the replicas apart in the logs
+        // (set REPLICA_ID for each container; the default is 1)
+        String replicaId = System.getenv().getOrDefault("REPLICA_ID", "1");
+        String tag = "[Order-" + replicaId + "]";
+
+        // Primary-backup replication (role comes from PRIMARY_URL / BACKUP_URL)
+        Replicator replicator = new Replicator(tag);
+
         // Create service objects
         CatalogClient catalogClient = new CatalogClient();
-        OrderService orderService = new OrderService(catalogClient);
+        OrderService orderService = new OrderService(catalogClient, replicator);
+        OrderRepository orderRepository = new OrderRepository();
 
         Gson gson = new Gson();
 
@@ -71,13 +82,33 @@ public class App {
         port(8082);
 
         // Log every incoming request and the HTTP status of its response
-        before((req, res) -> System.out.println("[Order] " + req.requestMethod() + " " + req.uri()));
-        after((req, res) -> System.out.println("[Order]   -> HTTP " + res.status()));
+        before((req, res) -> System.out.println(tag + " " + req.requestMethod() + " " + req.uri()));
+        after((req, res) -> System.out.println(tag + "   -> HTTP " + res.status()));
 
         // Purchase endpoint
         post("/purchase/:id", (req, res) -> {
 
             res.type("application/json");
+
+            // A backup does not purchase by itself: it forwards to the primary
+            if (replicator.isBackup()) {
+                try {
+                    HttpResponse<String> response = replicator.forwardToPrimary(req.uri());
+
+                    res.status(response.statusCode());
+                    return response.body();
+
+                } catch (IOException e) {
+                    res.status(503);
+                    return gson.toJson(Map.of(
+                            "error", "Primary order service unavailable; purchases are not possible"));
+
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    res.status(503);
+                    return gson.toJson(Map.of("error", "Request interrupted"));
+                }
+            }
 
             int id;
 
@@ -106,6 +137,8 @@ public class App {
                 } else if (result.equals("Book is out of stock")
                         || result.equals("Purchase failed: insufficient stock")) {
                     res.status(409);
+                } else if (result.equals(OrderService.BACKUP_FAILED)) {
+                    res.status(503);
                 } else {
                     res.status(502);
                 }
@@ -128,6 +161,36 @@ public class App {
             }
         });
 
-        System.out.println("Order Service started on port 8082");
+        // Internal replication endpoint (used between the order replicas, not by
+        // clients). The primary sends the order row it saved; the backup stores
+        // the same row (same id).
+        put("/internal/replicate/:id", (req, res) -> {
+
+            res.type("application/json");
+
+            Order order;
+
+            try {
+                order = gson.fromJson(req.body(), Order.class);
+            } catch (JsonParseException e) {
+                res.status(400);
+                return gson.toJson(Map.of("error", "Invalid order JSON"));
+            }
+
+            if (order == null || order.getId() <= 0 || order.getBookId() <= 0
+                    || order.getTitle() == null || order.getOrderedAt() == null
+                    || order.getPrice() < 0
+                    || !req.params(":id").equals(String.valueOf(order.getId()))) {
+                res.status(400);
+                return gson.toJson(Map.of("error", "Invalid order data"));
+            }
+
+            orderRepository.insertReplicatedOrder(order);
+
+            return gson.toJson(Map.of("message", "Replicated successfully"));
+        });
+
+        System.out.println(tag + " Order Service started on port 8082");
+        System.out.println(tag + " Replication role: " + replicator.describeRole());
     }
 }

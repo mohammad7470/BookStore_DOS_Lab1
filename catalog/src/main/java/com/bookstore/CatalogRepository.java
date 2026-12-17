@@ -150,4 +150,28 @@ public class CatalogRepository {
         }
     }
 
+    // Used by replication: writes the final state (quantity and price) of a
+    // book, as decided by the primary replica. Writing absolute values (not a
+    // change) makes the operation safe to repeat.
+    public boolean setBookState(int id, int quantity, int price) throws SQLException {
+
+        if (quantity < 0 || price < 0) {
+            throw new IllegalArgumentException("Quantity and price cannot be negative");
+        }
+
+        String sql = "UPDATE books SET quantity = ?, price = ? WHERE id = ?";
+
+        try (var conn = Database.connect();
+                var pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setInt(1, quantity);
+            pstmt.setInt(2, price);
+            pstmt.setInt(3, id);
+
+            int rowsAffected = pstmt.executeUpdate();
+
+            return rowsAffected == 1;
+        }
+    }
+
 }
