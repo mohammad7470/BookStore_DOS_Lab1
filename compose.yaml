@@ -6,6 +6,8 @@ services:
     environment:
       REPLICA_ID: "1"
       CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
+      # Primary replica: sends every write to the backup and waits for it
+      BACKUP_URL: http://catalog2:8081
     volumes:
       - ./data/catalog:/data
 
@@ -17,6 +19,8 @@ services:
     environment:
       REPLICA_ID: "2"
       CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
+      # Backup replica: forwards client writes to the primary
+      PRIMARY_URL: http://catalog:8081
     volumes:
       - ./data/catalog2:/data
 
