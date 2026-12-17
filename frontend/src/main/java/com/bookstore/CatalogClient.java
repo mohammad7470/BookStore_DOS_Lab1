@@ -23,23 +23,29 @@ public class CatalogClient {
 
         // private static final String CATALOG_URL = "http://localhost:8081";// for
         // localhost
-        private static final String CATALOG_URL = System.getenv().getOrDefault(
-                
+        // Catalog replicas for round-robin load balancing (CATALOG_URLS is a
+        // comma-separated list; CATALOG_URL from Lab 1 still works)
+        private final RoundRobin catalogReplicas = new RoundRobin(
+                        "CATALOG_URLS",
                         "CATALOG_URL",
-                        "http://localhost:8081");// for docker-compose
+                        "http://localhost:8081");
+
+        public CatalogClient() {
+                System.out.println("[Frontend] catalog replicas: " + catalogReplicas.getUrls());
+        }
 
         public HttpResponse<String> getBookInfo(String id)
                         throws IOException, InterruptedException {
 
+                String url = catalogReplicas.nextUrl() + "/info/" + id;
+
                 HttpRequest request = HttpRequest.newBuilder()
-                                .uri(URI.create(CATALOG_URL + "/info/" + id))
+                                .uri(URI.create(url))
                                 .timeout(REQUEST_TIMEOUT)
                                 .GET()
                                 .build();
 
-                return client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+                return send(request, url);
         }
 
         public HttpResponse<String> searchBooks(String topic)
@@ -49,7 +55,7 @@ public class CatalogClient {
                                 .encode(topic, StandardCharsets.UTF_8)
                                 .replace("+", "%20");
 
-                String url = CATALOG_URL + "/search/" + encodedTopic;
+                String url = catalogReplicas.nextUrl() + "/search/" + encodedTopic;
 
                 HttpRequest request = HttpRequest.newBuilder()
                                 .uri(URI.create(url))
@@ -57,8 +63,27 @@ public class CatalogClient {
                                 .GET()
                                 .build();
 
-                return client.send(
-                                request,
-                                HttpResponse.BodyHandlers.ofString());
+                return send(request, url);
+        }
+
+        // Sends the request and logs which replica answered
+        private HttpResponse<String> send(HttpRequest request, String url)
+                        throws IOException, InterruptedException {
+
+                try {
+                        HttpResponse<String> response = client.send(
+                                        request,
+                                        HttpResponse.BodyHandlers.ofString());
+
+                        System.out.println("[Frontend] -> catalog: GET " + url
+                                        + " => HTTP " + response.statusCode());
+
+                        return response;
+
+                } catch (IOException e) {
+                        System.out.println("[Frontend] -> catalog: GET " + url
+                                        + " => FAILED (replica unreachable)");
+                        throw e;
+                }
         }
 }

@@ -63,8 +63,11 @@ services:
     ports:
       - "8080:8080"
     environment:
-      CATALOG_URL: http://catalog:8081
-      ORDER_URL: http://order:8082
+      # Round-robin load balancing over all replicas (comma-separated)
+      CATALOG_URLS: http://catalog:8081,http://catalog2:8081
+      ORDER_URLS: http://order:8082,http://order2:8082
     depends_on:
       - catalog
+      - catalog2
       - order
+      - order2
