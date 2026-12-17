@@ -4,9 +4,21 @@ services:
     ports:
       - "8081:8081"
     environment:
+      REPLICA_ID: "1"
       CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
     volumes:
       - ./data/catalog:/data
+
+  # Second replica of the catalog: same code, its own database file
+  catalog2:
+    build: ./catalog
+    ports:
+      - "8083:8081"
+    environment:
+      REPLICA_ID: "2"
+      CATALOG_DB_URL: jdbc:sqlite:/data/catalog.db
+    volumes:
+      - ./data/catalog2:/data
 
   order:
     build: ./order
