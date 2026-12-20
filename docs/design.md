@@ -478,3 +478,7 @@ However, they do not exhaustively cover all possible network failures, database 
 **Current Limitations:** The system does not implement distributed transactions, idempotency keys, durable compensation retries, or comprehensive recovery from ambiguous network failures.
 
 Future improvements may include request identifiers, structured purchase results, automated integration tests, request timeouts, health checks, retry-safe operations, and more robust distributed transaction recovery mechanisms.
+
+---
+
+The design of Part 2 (Lab 2: replication, caching and consistency) is described in [design-lab2.md](design-lab2.md).

@@ -1,0 +1,71 @@
+﻿Bazar.com - Lab 2 client output
+Run at: 2026-12-17 23:54:13
+Frontend: http://localhost:8080
+
+=== 1. Search by topic (includes the three new books) ===
+
+>> search('distributed systems')    GET /search/distributed systems
+   [1] How to get a good grade in DOS in 40 minutes a day
+   [2] RPCs for Noobs
+   [5] How to finish Project 3 on time
+
+>> search('undergraduate school')    GET /search/undergraduate school
+   [3] Xen and the Art of Surviving Undergraduate School
+   [4] Cooking for the Impatient Undergrad
+   [6] Why theory classes are so hard.
+   [7] Spring in the Pioneer Valley
+
+=== 2. Info about the new books ===
+
+>> info(5)    GET /info/5
+   Title    : How to finish Project 3 on time
+   Topic    : distributed systems
+   Price    : 40
+   In stock : 20
+
+>> info(6)    GET /info/6
+   Title    : Why theory classes are so hard.
+   Topic    : undergraduate school
+   Price    : 35
+   In stock : 10
+
+>> info(7)    GET /info/7
+   Title    : Spring in the Pioneer Valley
+   Topic    : undergraduate school
+   Price    : 30
+   In stock : 10
+
+=== 3. Cache: the first read is a MISS, the next ones are HITs ===
+
+>> info(3)    cache MISS     35.2 ms   stock = 15, price = 75
+>> info(3)    cache HIT      19.9 ms   stock = 15, price = 75
+>> info(3)    cache HIT      21.5 ms   stock = 15, price = 75
+
+=== 4. Cache consistency: a purchase invalidates the cached book ===
+
+>> info(3)    cache HIT      22.0 ms   stock = 15, price = 75
+>> purchase(3)    POST /purchase/3
+   bought book Xen and the Art of Surviving Undergraduate School
+
+Next read after the purchase (the catalog removed book 3 from the cache):
+>> info(3)    cache MISS     28.4 ms   stock = 14, price = 75
+>> info(3)    cache HIT      19.3 ms   stock = 14, price = 75
+
+=== 5. Replication: both catalog replicas hold the same data ===
+
+Book 3 read directly from each replica after the purchase:
+   catalog 1 (primary)  stock = 14, price = 75
+   catalog 2 (backup)   stock = 14, price = 75
+
+Price update sent to the BACKUP (it forwards the write to the primary):
+   Price updated successfully
+   catalog 1 (primary)  stock = 14, price = 80
+   catalog 2 (backup)   stock = 14, price = 80
+>> info(3)    cache MISS     29.4 ms   stock = 14, price = 80
+
+=== 6. Load balancing: four searches through the Frontend ===
+
+   Sent 4 searches. docs\logs-lab2.txt shows them alternating between
+   http://catalog:8081 and http://catalog2:8081 ([Frontend] -> catalog lines).
+
+=== Done ===
